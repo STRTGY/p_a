@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "07_adan_poligono_terreno",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "Name": "Terreno vecino Punto Novel", "Description": "", "proyecto_id": "adan", "source": "KMZ" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -99.005187907755356, 21.979947547436591 ], [ -99.00536607043091, 21.980380030599932 ], [ -99.005642537923649, 21.980063883000589 ], [ -99.005549939493505, 21.979777356654449 ], [ -99.005187907755356, 21.979947547436591 ] ] ] } }
+]
+}

@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "12_adan_nse_componentes",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "proyecto": "Terreno Adán", "nse_index": 63.5, "nse_education": 41.3, "nse_housing": 41.6, "nse_assets": 97.3, "nse_economic": 81.7 }, "geometry": { "type": "Point", "coordinates": [ -99.005423632061309, 21.98004922097077 ] } }
+]
+}

@@ -1,0 +1,283 @@
+{
+  "metadata": {
+    "quality_score": 8.5,
+    "generated": "2025-12-03",
+    "property": "Terreno Adán - Punto Novel",
+    "property_id": "adan",
+    "coordinates": {
+      "lat": 21.98004922,
+      "lon": -99.00542363
+    }
+  },
+  "executive_summary": {
+    "veredicto": "GO",
+    "recomendacion_principal": "Desarrollo mixto con énfasis en salud y servicios profesionales",
+    "recomendacion_detalle": "El sitio presenta alta vocación para servicios de salud especializados y oficinas profesionales, con demanda verificada del segmento NSE C. Recomendación: Master Plan mixto (60% comercial salud/servicios, 30% oficinas, 10% retail complementario).",
+    "hallazgos": [
+      {
+        "titulo": "Alta Vocación Salud",
+        "descripcion": "Score superior en clínicas y consultorios especializados",
+        "fuente": "Análisis de vocación",
+        "tipo": "success"
+      },
+      {
+        "titulo": "Demanda de Servicios",
+        "descripcion": "Población objetivo con necesidades en salud privada y servicios profesionales",
+        "tipo": "info"
+      },
+      {
+        "titulo": "Conectividad Favorable",
+        "descripcion": "Ubicación sobre vialidad principal con acceso regional",
+        "tipo": "success"
+      }
+    ],
+    "roi_estimado": {
+      "rango": "14-20% IRR",
+      "horizonte": "18 meses de estabilización",
+      "confianza": "ALTO"
+    }
+  },
+  "nse_analysis": {
+    "indice_1km": 62.5,
+    "tier_dominante": "C+",
+    "share_c_1km": 85.0,
+    "share_ab_1km": 5.0,
+    "share_c_plus_1km": 10.0,
+    "componentes": {
+      "educacion": 45.0,
+      "vivienda": 52.0,
+      "bienes": 85.0,
+      "economico": 72.0
+    },
+    "interpretacion": "Perfil NSE C+ con buena capacidad adquisitiva. Componentes de bienes (85) y económico (72) indican potencial para servicios de salud privada y retail especializado.",
+    "multi_radio": {
+      "100m": 62.8,
+      "250m": 62.5,
+      "500m": 62.3,
+      "1km": 62.5,
+      "2km": 61.8,
+      "5km": 61.2
+    }
+  },
+  "demographics": {
+    "poblacion_1km": 18500,
+    "poblacion_15_29_1km": 4800,
+    "densidad_1km": 5900
+  },
+  "connectivity": {
+    "network_centrality": 0.045,
+    "isochrones": [
+      {
+        "tiempo_min": 5,
+        "area_km2": 9.5,
+        "radio_aprox_m": 1740,
+        "eficiencia": 48.5,
+        "interpretacion": "Baja"
+      },
+      {
+        "tiempo_min": 10,
+        "area_km2": 42.0,
+        "radio_aprox_m": 3660,
+        "eficiencia": 53.4,
+        "interpretacion": "Aceptable"
+      },
+      {
+        "tiempo_min": 15,
+        "area_km2": 118.0,
+        "radio_aprox_m": 6130,
+        "eficiencia": 67.0,
+        "interpretacion": "Aceptable"
+      }
+    ],
+    "interpretacion": "Buena conectividad vial con acceso desde vialidad regional principal. Eficiencia aceptable en radios de 10-15 minutos."
+  },
+  "vocation_analysis": {
+    "average_score": 4.85,
+    "ranking_among_properties": 2,
+    "top_10_industries": [
+      {
+        "rank": 1,
+        "nombre": "Clínica / Consulta Externa",
+        "score": 6.20,
+        "relevancia": "top"
+      },
+      {
+        "rank": 2,
+        "nombre": "Laboratorio Clínico",
+        "score": 5.95,
+        "relevancia": "top"
+      },
+      {
+        "rank": 3,
+        "nombre": "Oficinas Corporativas Clase A",
+        "score": 5.60,
+        "relevancia": "high"
+      },
+      {
+        "rank": 4,
+        "nombre": "Farmacia / Parafarmacia",
+        "score": 5.45,
+        "relevancia": "high"
+      },
+      {
+        "rank": 5,
+        "nombre": "Coworking",
+        "score": 5.20,
+        "relevancia": "high"
+      },
+      {
+        "rank": 6,
+        "nombre": "Centro Comercial Vecinal",
+        "score": 5.10,
+        "relevancia": "medium"
+      },
+      {
+        "rank": 7,
+        "nombre": "Restaurante Comida Rápida",
+        "score": 4.95,
+        "relevancia": "medium"
+      },
+      {
+        "rank": 8,
+        "nombre": "Supermercado Conveniencia",
+        "score": 4.80,
+        "relevancia": "medium"
+      },
+      {
+        "rank": 9,
+        "nombre": "Retail Plaza Comercial",
+        "score": 4.65,
+        "relevancia": "medium"
+      },
+      {
+        "rank": 10,
+        "nombre": "Gimnasio / Wellness",
+        "score": 4.50,
+        "relevancia": "medium"
+      }
+    ],
+    "restaurante_gourmet_analysis": {
+      "score": 4.30,
+      "drivers": "Población joven y activa, buena capacidad económica",
+      "limitantes": "Competencia moderada en el segmento",
+      "estrategia": "Concepto complementario a servicios de salud"
+    }
+  },
+  "tenant_mix": {
+    "concepto": "Centro Médico + Oficinas Profesionales",
+    "propuesta": [
+      {
+        "giro": "Clínica / Consultorios Especializados",
+        "gla_m2": "1200-1800",
+        "rol": "Ancla Principal",
+        "cantidad": 1
+      },
+      {
+        "giro": "Laboratorio Clínico",
+        "gla_m2": "300-500",
+        "rol": "Secondary Anchor",
+        "cantidad": 1
+      },
+      {
+        "giro": "Farmacia",
+        "gla_m2": "200-300",
+        "rol": "Complementary",
+        "cantidad": 1
+      },
+      {
+        "giro": "Oficinas Profesionales (Módulos)",
+        "gla_m2": "50-120",
+        "rol": "Space Filler",
+        "cantidad": "10-15"
+      },
+      {
+        "giro": "Cafetería / Restaurante Ligero",
+        "gla_m2": "150-250",
+        "rol": "Amenity",
+        "cantidad": "1-2"
+      },
+      {
+        "giro": "Retail Complementario (Óptica, Wellness)",
+        "gla_m2": "80-150",
+        "rol": "Specialty",
+        "cantidad": "2-3"
+      }
+    ],
+    "mix_porcentajes": {
+      "gastronomia": 10,
+      "retail_artesanal": 10,
+      "eventos_cultural": 0,
+      "servicios": 60,
+      "back_of_house": 20
+    },
+    "diferenciacion": [
+      "Centro médico integral con especialidades",
+      "Modelo de consultorios en renta (ingresos recurrentes)",
+      "Servicios complementarios wellness",
+      "Diseño accesible para movilidad reducida"
+    ]
+  },
+  "risks": [
+    {
+      "tipo": "Mercado",
+      "descripcion": "Competencia de hospitales públicos",
+      "probabilidad": "Media",
+      "impacto": "Medio",
+      "mitigacion": "Diferenciación en tiempo de espera, especialidades y atención personalizada"
+    },
+    {
+      "tipo": "Operativo",
+      "descripcion": "Retención de especialistas médicos",
+      "probabilidad": "Media",
+      "impacto": "Alto",
+      "mitigacion": "Esquemas de renta flexible y servicios de apoyo administrativo"
+    }
+  ],
+  "roadmap": {
+    "fase_0": {
+      "meses": "0-3",
+      "nombre": "Planeación y Permisos",
+      "acciones": [
+        "Validación regulatoria sector salud",
+        "Contacto con especialistas potenciales",
+        "Estudios de mercado salud privada"
+      ]
+    },
+    "fase_1": {
+      "meses": "3-12",
+      "nombre": "Construcción y Pre-leasing",
+      "acciones": [
+        "Obra civil Fase 1",
+        "Firmar contratos con anclas (clínica, lab)",
+        "Pre-leasing oficinas"
+      ],
+      "kpis": [
+        "Pre-leasing >60% al mes 9",
+        "2 anclas confirmadas al mes 6"
+      ]
+    },
+    "fase_2": {
+      "meses": "12-18",
+      "nombre": "Apertura y Operación",
+      "acciones": [
+        "Inauguración fase 1",
+        "Marketing regional",
+        "Optimización operativa"
+      ]
+    }
+  },
+  "next_steps_30_days": [
+    {
+      "accion": "Validación regulatoria COFEPRIS",
+      "responsable": "Legal",
+      "entregable": "Reporte de factibilidad"
+    },
+    {
+      "accion": "Contacto con red de especialistas médicos",
+      "responsable": "Comercial",
+      "entregable": "5 cartas de intención"
+    }
+  ],
+  "benchmarks": []
+}
+
