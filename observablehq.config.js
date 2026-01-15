@@ -1,6 +1,7 @@
 // See https://observablehq.com/framework/config for documentation.
 export default {
   title: "Paragon | Adan",
+  base: process.env.BASE_PATH || "/",
   pages: [
     {name: "Inicio", path: "/index"},
     {name: "Resumen Ejecutivo", path: "/resumen-ejecutivo"},
