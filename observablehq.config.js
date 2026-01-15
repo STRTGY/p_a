@@ -18,8 +18,7 @@ export default {
       pages: [
         {name: "Competencia", path: "/competencia"},
         {name: "Vocación y Tenant Mix", path: "/vocacion"},
-        {name: "Afinidad Temática", path: "/afinidad-tematica"},
-        {name: "Restaurante Ancla", path: "/restaurante-ancla"}
+        {name: "Afinidad Temática", path: "/afinidad-tematica"}
       ]
     },
     {name: "Benchmark", path: "/benchmark"},

@@ -354,21 +354,22 @@ export const ParagonLayerPresets = {
       'fill-color': [
         'match',
         ['get', 'densidad_nivel'],
-        'Baja', '#10B981',
-        'Media', '#FBBF24',
-        'Alta', '#F59E0B',
-        'Muy Alta', '#EF4444',
-        '#E5E7EB' // default
+        'Baja', '#10B981',      // Verde - Baja densidad
+        'Media', '#FBBF24',     // Amarillo - Media densidad
+        'Alta', '#F59E0B',      // Naranja - Alta densidad
+        'Muy Alta', '#EF4444',  // Rojo - Muy alta (mayúsculas)
+        'Muy alta', '#EF4444',  // Rojo - Muy alta (minúsculas)
+        '#E5E7EB' // default - gris
       ],
-      'fill-opacity': 0.5,
-      'fill-outline-color': '#9CA3AF'
+      'fill-opacity': 0.6,
+      'fill-outline-color': '#6B7280'
     },
     popupContent: (feature) => `
       <div style="font-family: sans-serif;">
         <h3 style="margin: 0 0 8px 0;">🔥 Densidad de Competencia</h3>
         <p><strong>Nivel:</strong> ${feature.properties.densidad_nivel || 'N/A'}</p>
         <p><strong>Establecimientos:</strong> ${feature.properties.count || 0}</p>
-        <p><strong>Densidad:</strong> ${feature.properties.density_km2 || 0} por km²</p>
+        <p><strong>Densidad:</strong> ${(feature.properties.density_km2 || 0).toFixed(1)} por km²</p>
       </div>
     `
   }),

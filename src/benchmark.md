@@ -235,7 +235,7 @@ display(InsightCard({
 ```
 
 <div class="note">
-**🔍 Metodología:** Similitud calculada considerando: población alcanzable, índice NSE, densidad comercial, vocación turística cultural y presencia de artesanía/patrimonio. Datos estimados a partir de INEGI, DENUE y benchmarks de mercado.
+<strong>🔍 Metodología:</strong> Similitud calculada considerando: población alcanzable, índice NSE, densidad comercial, vocación turística cultural y presencia de artesanía/patrimonio. Datos estimados a partir de INEGI, DENUE y benchmarks de mercado.
 </div>
 
 ---
@@ -441,7 +441,7 @@ display(InsightCard({
 ```
 
 <div class="note">
-**⚠️ Disclaimer:** Proyecciones basadas en benchmarks de mercado y supuestos no validados. **No sustituyen un estudio de factibilidad financiera completo** (pro-forma 5 años, análisis de sensibilidad, TIR/VPN). Escenario Base asume captura de 30-40% de turismo regional, lo cual **debe validarse con data real** antes de comprometer CAPEX.
+<strong>⚠️ Disclaimer:</strong> Proyecciones basadas en benchmarks de mercado y supuestos no validados. <strong>No sustituyen un estudio de factibilidad financiera completo</strong> (pro-forma 5 años, análisis de sensibilidad, TIR/VPN). Escenario Base asume captura de 30-40% de turismo regional, lo cual <strong>debe validarse con data real</strong> antes de comprometer CAPEX.
 </div>
 
 ---

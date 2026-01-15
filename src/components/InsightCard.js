@@ -9,11 +9,16 @@ import * as htl from "npm:htl";
  * Tarjeta de insight con estilo STRTGY
  * @param {Object} options
  * @param {string} options.titulo - Título del insight
- * @param {string} options.descripcion - Descripción detallada
+ * @param {string} options.descripcion - Descripción detallada (soporta HTML: <strong>, <br>, etc.)
  * @param {string} options.fuente - Fuente de datos (opcional)
  * @param {string} options.tipo - Tipo de insight: success, warning, info, danger
  */
 export function InsightCard({titulo, descripcion, fuente = null, tipo = "info"}) {
+  // Crear array con propiedad raw para htl.html() (requerido para interpretar HTML raw)
+  const safeDescripcion = descripcion || '';
+  const descripcionParts = [safeDescripcion];
+  descripcionParts.raw = [safeDescripcion];
+  
   const colors = {
     success: {
       bg: "#ECFDF5",
@@ -69,9 +74,7 @@ export function InsightCard({titulo, descripcion, fuente = null, tipo = "info"})
           <h4 style="margin: 0 0 0.5rem 0; color: #1F2937; font-size: 1.125rem; font-weight: 600;">
             ${titulo}
           </h4>
-          <p style="margin: 0; color: #4B5563; line-height: 1.5;">
-            ${descripcion}
-          </p>
+          <div style="margin: 0; color: #4B5563; line-height: 1.6;">${htl.html(descripcionParts)}</div>
           ${fuente ? htl.html`
             <p style="margin: 0.75rem 0 0 0; font-size: 0.875rem; color: #6B7280; font-style: italic;">
               Fuente: ${fuente}
@@ -250,6 +253,22 @@ export function MetricCard({label, value, subtitle = null, trend = null, color =
  * @param {Array} risks - Array de objetos de riesgo
  */
 export function RiskMatrix(risks) {
+  // Validación defensiva
+  if (!risks || !Array.isArray(risks) || risks.length === 0) {
+    return htl.html`
+      <div style="
+        background: white;
+        border: 1px solid #E5E7EB;
+        border-radius: 0.5rem;
+        padding: 1.5rem;
+        text-align: center;
+        color: #6B7280;
+      ">
+        No hay riesgos identificados.
+      </div>
+    `;
+  }
+  
   return htl.html`
     <div style="
       background: white;
@@ -267,15 +286,15 @@ export function RiskMatrix(risks) {
         </h3>
       </div>
       <div style="padding: 1.5rem;">
-        ${risks.map(risk => htl.html`
+        ${risks.map((risk, index) => htl.html`
           <div style="
-            margin-bottom: 1.5rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid #E5E7EB;
+            margin-bottom: ${index < risks.length - 1 ? '1.5rem' : '0'};
+            padding-bottom: ${index < risks.length - 1 ? '1.5rem' : '0'};
+            border-bottom: ${index < risks.length - 1 ? '1px solid #E5E7EB' : 'none'};
           ">
             <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.75rem;">
               <h4 style="margin: 0; color: #1F2937; font-weight: 600;">
-                ${risk.tipo}
+                ${risk.tipo || 'Riesgo'}
               </h4>
               ${risk.probabilidad && risk.impacto ? htl.html`
                 <div style="display: flex; gap: 0.5rem;">
@@ -299,71 +318,25 @@ export function RiskMatrix(risks) {
               ` : ''}
             </div>
             <p style="margin: 0 0 0.75rem 0; color: #4B5563;">
-              ${risk.descripcion}
+              ${risk.descripcion || 'Sin descripción'}
             </p>
-            <div style="
-              background: #F0FDF4;
-              border-left: 3px solid #10B981;
-              padding: 0.75rem;
-              border-radius: 0.25rem;
-            ">
-              <div style="font-size: 0.875rem; font-weight: 600; color: #059669; margin-bottom: 0.25rem;">
-                ✓ Mitigación
-              </div>
-              <div style="font-size: 0.875rem; color: #166534;">
-                ${risk.mitigacion}
-              </div>
-            </div>
-          </div>
-        `).slice(0, -1)}
-        ${risks.length > 0 ? htl.html`
-          <div style="
-            margin-bottom: 1.5rem;
-            padding-bottom: 1.5rem;
-          ">
-            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.75rem;">
-              <h4 style="margin: 0; color: #1F2937; font-weight: 600;">
-                ${risks[risks.length - 1].tipo}
-              </h4>
-              ${risks[risks.length - 1].probabilidad && risks[risks.length - 1].impacto ? htl.html`
-                <div style="display: flex; gap: 0.5rem;">
-                  <span style="
-                    background: #FEE2E2;
-                    color: #DC2626;
-                    padding: 0.25rem 0.75rem;
-                    border-radius: 0.25rem;
-                    font-size: 0.75rem;
-                    font-weight: 600;
-                  ">P: ${risks[risks.length - 1].probabilidad}</span>
-                  <span style="
-                    background: #DBEAFE;
-                    color: #2563EB;
-                    padding: 0.25rem 0.75rem;
-                    border-radius: 0.25rem;
-                    font-size: 0.75rem;
-                    font-weight: 600;
-                  ">I: ${risks[risks.length - 1].impacto}</span>
+            ${risk.mitigacion ? htl.html`
+              <div style="
+                background: #F0FDF4;
+                border-left: 3px solid #10B981;
+                padding: 0.75rem;
+                border-radius: 0.25rem;
+              ">
+                <div style="font-size: 0.875rem; font-weight: 600; color: #059669; margin-bottom: 0.25rem;">
+                  ✓ Mitigación
                 </div>
-              ` : ''}
-            </div>
-            <p style="margin: 0 0 0.75rem 0; color: #4B5563;">
-              ${risks[risks.length - 1].descripcion}
-            </p>
-            <div style="
-              background: #F0FDF4;
-              border-left: 3px solid #10B981;
-              padding: 0.75rem;
-              border-radius: 0.25rem;
-            ">
-              <div style="font-size: 0.875rem; font-weight: 600; color: #059669; margin-bottom: 0.25rem;">
-                ✓ Mitigación
+                <div style="font-size: 0.875rem; color: #166534;">
+                  ${risk.mitigacion}
+                </div>
               </div>
-              <div style="font-size: 0.875rem; color: #166534;">
-                ${risks[risks.length - 1].mitigacion}
-              </div>
-            </div>
+            ` : ''}
           </div>
-        ` : ''}
+        `)}
       </div>
     </div>
   `;

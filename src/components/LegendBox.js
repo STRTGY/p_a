@@ -177,10 +177,9 @@ export function CompetitionDensityLegend() {
     title: "Densidad de Competencia",
     type: "categorical",
     items: [
-      { color: "#10B981", label: "Baja", description: "< 5 establecimientos" },
-      { color: "#FBBF24", label: "Media", description: "5-15 establecimientos" },
-      { color: "#F59E0B", label: "Alta", description: "15-30 establecimientos" },
-      { color: "#EF4444", label: "Muy Alta", description: "> 30 establecimientos" }
+      { color: "#FBBF24", label: "Media", description: "1-5 establecimientos por celda" },
+      { color: "#F59E0B", label: "Alta", description: "6-15 establecimientos por celda" },
+      { color: "#EF4444", label: "Muy Alta", description: "> 15 establecimientos por celda" }
     ]
   });
 }

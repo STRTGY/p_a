@@ -69,27 +69,27 @@
     "isochrones": [
       {
         "tiempo_min": 5,
-        "area_km2": 9.5,
-        "radio_aprox_m": 1740,
-        "eficiencia": 48.5,
-        "interpretacion": "Baja"
+        "area_km2": 9.73,
+        "radio_aprox_m": 1759,
+        "eficiencia": 49.6,
+        "interpretacion": "Aceptable"
       },
       {
         "tiempo_min": 10,
-        "area_km2": 42.0,
-        "radio_aprox_m": 3660,
-        "eficiencia": 53.4,
+        "area_km2": 41.4,
+        "radio_aprox_m": 3630,
+        "eficiencia": 52.7,
         "interpretacion": "Aceptable"
       },
       {
         "tiempo_min": 15,
-        "area_km2": 118.0,
-        "radio_aprox_m": 6130,
-        "eficiencia": 67.0,
+        "area_km2": 86.93,
+        "radio_aprox_m": 5260,
+        "eficiencia": 49.2,
         "interpretacion": "Aceptable"
       }
     ],
-    "interpretacion": "Buena conectividad vial con acceso desde vialidad regional principal. Eficiencia aceptable en radios de 10-15 minutos."
+    "interpretacion": "Conectividad vial moderada con acceso desde vialidad regional principal. La eficiencia ~50% indica restricciones viales típicas de una ciudad media, pero suficiente para operación comercial."
   },
   "vocation_analysis": {
     "average_score": 4.85,

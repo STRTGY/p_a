@@ -2,19 +2,19 @@
 
 ```js
 import {BaseMap, ParagonLayerPresets} from "./components/BaseMap.js";
-import {loadDENUEAgrupado, calcularDensidadRadial} from "./data/loaders.js";
+import {processDENUEAgrupado, calcularDensidadRadial} from "./data/loaders.js";
 import {InsightCard, MetricCard, RiskMatrix} from "./components/InsightCard.js";
 import * as Plot from "npm:@observablehq/plot";
 import * as d3 from "npm:d3";
 
 // Cargar datos
-const narrative = FileAttachment("./data/narrative.json").json();
-const sitio = FileAttachment("./data/layers/01_adan_sitio_terreno.geojson").json();
-const buffers = FileAttachment("./data/layers/02_adan_buffers_analisis.geojson").json();
-const denue_json = FileAttachment("./data/layers/09_adan_denue_completo.geojson").json();
-const heatmap = FileAttachment("./data/layers/10_adan_heatmap_competencia.geojson").json();
+const narrative = await FileAttachment("./data/narrative.json").json();
+const sitio = await FileAttachment("./data/layers/01_adan_sitio_terreno.geojson").json();
+const buffers = await FileAttachment("./data/layers/02_adan_buffers_analisis.geojson").json();
+const denue_json = await FileAttachment("./data/layers/09_adan_denue_completo.geojson").json();
+const heatmap = await FileAttachment("./data/layers/10_adan_heatmap_competencia.geojson").json();
 
-const denue_procesado = await loadDENUEAgrupado(FileAttachment);
+const denue_procesado = processDENUEAgrupado(denue_json);
 const sitio_coords = sitio.features[0].geometry.coordinates;
 const densidad_radial = calcularDensidadRadial(denue_json.features, sitio_coords);
 ```
@@ -173,7 +173,7 @@ display(InsightCard({
 ```
 
 <div class="note">
-**📈 Interpretación:** Las actividades más frecuentes indican el perfil económico del área. Alta concentración en ciertas categorías puede señalar saturación, mientras que baja presencia puede indicar oportunidades de white space.
+<strong>📈 Interpretación:</strong> Las actividades más frecuentes indican el perfil económico del área. Alta concentración en ciertas categorías puede señalar saturación, mientras que baja presencia puede indicar oportunidades de white space.
 </div>
 
 ---
@@ -248,7 +248,7 @@ display(InsightCard({
 ```
 
 <div class="note">
-**🎯 Análisis de Densidad:** La densidad de establecimientos por km² nos indica qué tan competido está el espacio comercial en cada radio. Una densidad decreciente sugiere menor competencia conforme nos alejamos del sitio.
+<strong>🎯 Análisis de Densidad:</strong> La densidad de establecimientos por km² nos indica qué tan competido está el espacio comercial en cada radio. Una densidad decreciente sugiere menor competencia conforme nos alejamos del sitio.
 </div>
 
 ---
@@ -273,7 +273,7 @@ display(InsightCard({
 ```
 
 <div class="note">
-**💼 Establecimientos DENUE:** Cada punto morado representa un establecimiento económico registrado en el Directorio Estadístico Nacional de Unidades Económicas (DENUE) del INEGI. Haz clic en cualquier punto para ver detalles del establecimiento.
+<strong>💼 Establecimientos DENUE:</strong> Cada punto morado representa un establecimiento económico registrado en el Directorio Estadístico Nacional de Unidades Económicas (DENUE) del INEGI. Haz clic en cualquier punto para ver detalles del establecimiento.
 </div>
 
 ---
@@ -298,7 +298,7 @@ display(InsightCard({
 ```
 
 <div class="note">
-**🔥 Heatmap de Densidad:** Este mapa muestra la densidad espacial de competencia. Las zonas rojas indican alta concentración de establecimientos competidores, mientras que las verdes muestran áreas con menor competencia (white spaces).
+<strong>🔥 Heatmap de Densidad:</strong> Este mapa muestra la densidad espacial de competencia. Las zonas rojas indican alta concentración de establecimientos competidores, mientras que las verdes muestran áreas con menor competencia (white spaces).
 </div>
 
 ---
@@ -347,39 +347,45 @@ display(RiskMatrix(narrative.risks));
 
 ## 📅 Roadmap de Implementación
 
-<div class="grid grid-cols-3">
-
-<div class="card">
-
-### Fase 0: ${narrative.roadmap.fase_0.nombre}
-**${narrative.roadmap.fase_0.meses}**
-
-${narrative.roadmap.fase_0.acciones.map(a => `- ${a}`).join('\n')}
-
-</div>
-
-<div class="card">
-
-### Fase 1: ${narrative.roadmap.fase_1.nombre}
-**${narrative.roadmap.fase_1.meses}**
-
-${narrative.roadmap.fase_1.acciones.map(a => `- ${a}`).join('\n')}
-
-**KPIs:**
-${narrative.roadmap.fase_1.kpis.map(k => `- ${k}`).join('\n')}
-
-</div>
-
-<div class="card">
-
-### Fase 2: ${narrative.roadmap.fase_2.nombre}
-**${narrative.roadmap.fase_2.meses}**
-
-${narrative.roadmap.fase_2.acciones.map(a => `- ${a}`).join('\n')}
-
-</div>
-
-</div>
+```js
+{
+  const fase0 = narrative.roadmap.fase_0;
+  const fase1 = narrative.roadmap.fase_1;
+  const fase2 = narrative.roadmap.fase_2;
+  
+  const roadmapHtml = `
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+      <div class="card">
+        <h3>Fase 0: ${fase0.nombre}</h3>
+        <p><strong>${fase0.meses}</strong></p>
+        <ul>
+          ${fase0.acciones.map(a => `<li>${a}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Fase 1: ${fase1.nombre}</h3>
+        <p><strong>${fase1.meses}</strong></p>
+        <ul>
+          ${fase1.acciones.map(a => `<li>${a}</li>`).join('')}
+        </ul>
+        <p><strong>KPIs:</strong></p>
+        <ul>
+          ${fase1.kpis.map(k => `<li>${k}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Fase 2: ${fase2.nombre}</h3>
+        <p><strong>${fase2.meses}</strong></p>
+        <ul>
+          ${fase2.acciones.map(a => `<li>${a}</li>`).join('')}
+        </ul>
+      </div>
+    </div>
+  `;
+  
+  display(html([roadmapHtml]));
+}
+```
 
 ---
 

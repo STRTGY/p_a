@@ -50,9 +50,35 @@ export function processIndicadoresBuffer(geojson) {
  * @param {Object} geojson - GeoJSON FeatureCollection de DENUE
  */
 export function processDENUEAgrupado(geojson) {
+  // Validación defensiva
+  if (!geojson || !geojson.features || geojson.features.length === 0) {
+    return {
+      bySector: [],
+      byActividad: [{actividad: "Sin datos", count: 0}],
+      byTamano: [],
+      total: 0,
+      raw: []
+    };
+  }
+  
+  // Filtrar features con datos válidos
+  const validFeatures = geojson.features.filter(f => 
+    f && f.properties && f.properties.codigo_act && f.properties.nombre_act
+  );
+  
+  if (validFeatures.length === 0) {
+    return {
+      bySector: [],
+      byActividad: [{actividad: "Sin datos válidos", count: 0}],
+      byTamano: [],
+      total: 0,
+      raw: []
+    };
+  }
+  
   // Agrupar por código SCIAN de 2 dígitos (sector)
   const bySector = d3.rollup(
-    geojson.features, 
+    validFeatures, 
     v => ({
       count: v.length,
       nombres: v.map(d => d.properties.nom_estab),
@@ -63,25 +89,27 @@ export function processDENUEAgrupado(geojson) {
   
   // Agrupar por actividad completa
   const byActividad = d3.rollup(
-    geojson.features,
+    validFeatures,
     v => v.length,
     d => d.properties.nombre_act
   );
   
   // Agrupar por tamaño de empresa
   const byTamano = d3.rollup(
-    geojson.features,
+    validFeatures,
     v => v.length,
     d => d.properties.per_ocu
   );
   
+  const actividadArray = Array.from(byActividad, ([actividad, count]) => ({actividad, count}))
+    .sort((a, b) => b.count - a.count);
+  
   return {
     bySector: Array.from(bySector, ([sector, data]) => ({sector, ...data})),
-    byActividad: Array.from(byActividad, ([actividad, count]) => ({actividad, count}))
-      .sort((a, b) => b.count - a.count),
+    byActividad: actividadArray.length > 0 ? actividadArray : [{actividad: "Sin actividades", count: 0}],
     byTamano: Array.from(byTamano, ([tamano, count]) => ({tamano, count})),
-    total: geojson.features.length,
-    raw: geojson.features
+    total: validFeatures.length,
+    raw: validFeatures
   };
 }
 

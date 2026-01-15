@@ -12,7 +12,7 @@ const narrative = await FileAttachment("./data/narrative.json").json();
 
 ## 🎯 Métricas Clave de Vocación
 
-<div class="grid grid-cols-3">
+<div class="grid grid-cols-2">
 
 ```js
 display(MetricCard({
@@ -32,16 +32,22 @@ display(MetricCard({
 }));
 ```
 
-```js
-display(MetricCard({
-  label: "Vocación Principal",
-  value: narrative.vocation_analysis.top_10_industries[0].nombre.substring(0, 20) + "...",
-  subtitle: `Score: ${narrative.vocation_analysis.top_10_industries[0].score.toFixed(2)}`,
-  color: "#8B5CF6"
-}));
-```
-
 </div>
+
+### 🏆 Vocación Principal del Sitio
+
+```js
+html`<div class="card" style="background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%); color: white; padding: 1.5rem;">
+  <div style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">Mayor potencial identificado</div>
+  <div style="font-size: 1.5rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.75rem;">
+    ${narrative.vocation_analysis.top_10_industries[0].nombre}
+  </div>
+  <div style="display: flex; gap: 2rem; font-size: 0.875rem;">
+    <div><strong>Score:</strong> ${narrative.vocation_analysis.top_10_industries[0].score.toFixed(2)}</div>
+    <div><strong>Relevancia:</strong> ${narrative.vocation_analysis.top_10_industries[0].relevancia.toUpperCase()}</div>
+  </div>
+</div>`
+```
 
 ---
 
@@ -50,7 +56,7 @@ display(MetricCard({
 ```js
 display(InsightCard({
   titulo: "Vocación del Sitio",
-  descripcion: narrative.vocation_analysis.strategic_insight,
+  descripcion: `El sitio presenta alta vocación para servicios de salud especializados (Clínicas: ${narrative.vocation_analysis.top_10_industries[0].score.toFixed(2)}, Laboratorios: ${narrative.vocation_analysis.top_10_industries[1].score.toFixed(2)}). El análisis de vocación confirma oportunidad para un Centro Médico Integral con consultorios profesionales y servicios complementarios.`,
   tipo: "info"
 }));
 ```
@@ -110,12 +116,12 @@ display(InsightCard({
 ```
 
 <div class="note">
-**📊 Código de colores del Score:**
-- 🟢 Verde (> 5.2): Vocación excelente, aprovechar
-- 🔵 Azul (4.8-5.2): Vocación alta, considerarfuertemente
-- 🟡 Amarillo (4.4-4.8): Vocación moderada, analizar caso por caso
-- 🔴 Rojo (< 4.4): Vocación baja, evitar
-
+<strong>📊 Código de colores del Score:</strong><br>
+• 🟢 Verde (&gt; 5.2): Vocación excelente, aprovechar<br>
+• 🔵 Azul (4.8-5.2): Vocación alta, considerar fuertemente<br>
+• 🟡 Amarillo (4.4-4.8): Vocación moderada, analizar caso por caso<br>
+• 🔴 Rojo (&lt; 4.4): Vocación baja, evitar
+<br><br>
 El score de vocación combina múltiples factores: demanda (NSE, población, poder adquisitivo), oferta (competencia, saturación), accesibilidad (isócronas, conectividad) y condiciones del sitio (visibilidad, flujo vehicular).
 </div>
 
@@ -126,7 +132,7 @@ El score de vocación combina múltiples factores: demanda (NSE, población, pod
 ```js
 display(InsightCard({
   titulo: `Restaurante Gourmet - Score: ${narrative.vocation_analysis.restaurante_gourmet_analysis.score}`,
-  descripcion: `**Drivers:** ${narrative.vocation_analysis.restaurante_gourmet_analysis.drivers}\n\n**Limitantes:** ${narrative.vocation_analysis.restaurante_gourmet_analysis.limitantes}\n\n**Estrategia:** ${narrative.vocation_analysis.restaurante_gourmet_analysis.estrategia}`,
+  descripcion: `<strong>Drivers:</strong> ${narrative.vocation_analysis.restaurante_gourmet_analysis.drivers}<br><br><strong>Limitantes:</strong> ${narrative.vocation_analysis.restaurante_gourmet_analysis.limitantes}<br><br><strong>Estrategia:</strong> ${narrative.vocation_analysis.restaurante_gourmet_analysis.estrategia}`,
   tipo: "info"
 }));
 ```
@@ -135,7 +141,7 @@ display(InsightCard({
 
 ## 📊 Tenant Mix Propuesto
 
-**Concepto:** ${narrative.tenant_mix.concepto_general}
+**Concepto:** ${narrative.tenant_mix.concepto}
 
 ```js
 {
@@ -218,46 +224,52 @@ display(RiskMatrix(narrative.risks));
 ```
 
 <div class="note">
-**📋 Mitigación de Riesgos:** La matriz muestra riesgos identificados por probabilidad e impacto. Para cada riesgo alto (rojo), se han definido estrategias específicas de mitigación en el roadmap de implementación.
+<strong>📋 Mitigación de Riesgos:</strong> La matriz muestra riesgos identificados por probabilidad e impacto. Para cada riesgo alto (rojo), se han definido estrategias específicas de mitigación en el roadmap de implementación.
 </div>
 
 ---
 
 ## 📅 Roadmap de Implementación
 
-<div class="grid grid-cols-3">
-
-<div class="card">
-
-### Fase 0: ${narrative.roadmap.fase_0.nombre}
-**${narrative.roadmap.fase_0.meses}**
-
-${narrative.roadmap.fase_0.acciones.map(a => `- ${a}`).join('\n')}
-
-</div>
-
-<div class="card">
-
-### Fase 1: ${narrative.roadmap.fase_1.nombre}
-**${narrative.roadmap.fase_1.meses}**
-
-${narrative.roadmap.fase_1.acciones.map(a => `- ${a}`).join('\n')}
-
-**KPIs:**
-${narrative.roadmap.fase_1.kpis.map(k => `- ${k}`).join('\n')}
-
-</div>
-
-<div class="card">
-
-### Fase 2: ${narrative.roadmap.fase_2.nombre}
-**${narrative.roadmap.fase_2.meses}**
-
-${narrative.roadmap.fase_2.acciones.map(a => `- ${a}`).join('\n')}
-
-</div>
-
-</div>
+```js
+{
+  const fase0 = narrative.roadmap.fase_0;
+  const fase1 = narrative.roadmap.fase_1;
+  const fase2 = narrative.roadmap.fase_2;
+  
+  const roadmapHtml = `
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+      <div class="card">
+        <h3>Fase 0: ${fase0.nombre}</h3>
+        <p><strong>${fase0.meses}</strong></p>
+        <ul>
+          ${fase0.acciones.map(a => `<li>${a}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Fase 1: ${fase1.nombre}</h3>
+        <p><strong>${fase1.meses}</strong></p>
+        <ul>
+          ${fase1.acciones.map(a => `<li>${a}</li>`).join('')}
+        </ul>
+        <p><strong>KPIs:</strong></p>
+        <ul>
+          ${fase1.kpis.map(k => `<li>${k}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Fase 2: ${fase2.nombre}</h3>
+        <p><strong>${fase2.meses}</strong></p>
+        <ul>
+          ${fase2.acciones.map(a => `<li>${a}</li>`).join('')}
+        </ul>
+      </div>
+    </div>
+  `;
+  
+  display(html([roadmapHtml]));
+}
+```
 
 ---
 
@@ -290,7 +302,7 @@ ${narrative.roadmap.fase_2.acciones.map(a => `- ${a}`).join('\n')}
 ```js
 display(InsightCard({
   titulo: "Veredicto Final",
-  descripcion: narrative.executive_summary.conclusion_ejecutiva,
+  descripcion: narrative.executive_summary.recomendacion_detalle,
   tipo: narrative.executive_summary.veredicto === "GO" ? "success" : narrative.executive_summary.veredicto === "REFINAR" ? "warning" : "error"
 }));
 ```

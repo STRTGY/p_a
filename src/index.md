@@ -12,12 +12,13 @@ toc: false
 
 ```js
 import {VerdictBadge, ROIIndicator, MetricCard, InsightCard} from "./components/InsightCard.js";
-import {loadIndicadoresBuffer} from "./data/loaders.js";
+import {processIndicadoresBuffer} from "./data/loaders.js";
 import * as Plot from "npm:@observablehq/plot";
 
 // Cargar datos
-const narrative = FileAttachment("./data/narrative.json").json();
-const indicadores = await loadIndicadoresBuffer(FileAttachment);
+const narrative = await FileAttachment("./data/narrative.json").json();
+const indicadores_raw = await FileAttachment("./data/layers/06_adan_indicadores_buffer.geojson").json();
+const indicadores = processIndicadoresBuffer(indicadores_raw);
 ```
 
 <!-- Veredicto y ROI -->

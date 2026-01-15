@@ -172,11 +172,12 @@ narrative.executive_summary.hallazgos.forEach(hallazgo => {
 
 <div class="note" style="background: #FFFBEB; border-left: 4px solid #F59E0B; padding: 1.5rem; border-radius: 8px; margin: 1rem 0;">
 
-**⚠️ Supuestos clave del análisis:**
-
-1. **Demanda:** NSE C+ se mantiene estable en el área y representa capacidad de gasto en servicios de salud privada
-2. **Competencia:** Datos DENUE muestran oportunidad para servicios médicos especializados en la zona
-3. **Perfil de consumidor:** Población local con necesidades de salud privada y servicios profesionales de calidad
+<strong>⚠️ Supuestos clave del análisis:</strong>
+<ol>
+<li><strong>Demanda:</strong> NSE C+ se mantiene estable en el área y representa capacidad de gasto en servicios de salud privada</li>
+<li><strong>Competencia:</strong> Datos DENUE muestran oportunidad para servicios médicos especializados en la zona</li>
+<li><strong>Perfil de consumidor:</strong> Población local con necesidades de salud privada y servicios profesionales de calidad</li>
+</ol>
 
 </div>
 

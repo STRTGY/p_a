@@ -24,7 +24,7 @@ const densidad_radial = calcularDensidadRadial(denue_json.features, sitio_coords
 
 ## 📊 Métricas de Competencia
 
-<div class="grid grid-cols-4">
+<div class="grid grid-cols-3">
 
 ```js
 display(MetricCard({
@@ -53,16 +53,22 @@ display(MetricCard({
 }));
 ```
 
-```js
-display(MetricCard({
-  label: "Actividad Principal",
-  value: denue_procesado.byActividad[0].actividad.substring(0, 20) + "...",
-  subtitle: `${denue_procesado.byActividad[0].count} establecimientos`,
-  color: "#10B981"
-}));
-```
-
 </div>
+
+### 🏆 Actividad Económica Principal
+
+```js
+html`<div class="card" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%); color: white; padding: 1.5rem;">
+  <div style="font-size: 0.875rem; opacity: 0.9; margin-bottom: 0.5rem;">Mayor concentración en el área</div>
+  <div style="font-size: 1.25rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.75rem;">
+    ${denue_procesado.byActividad[0].actividad}
+  </div>
+  <div style="display: flex; gap: 2rem; font-size: 0.875rem;">
+    <div><strong>${denue_procesado.byActividad[0].count}</strong> establecimientos</div>
+    <div><strong>${((denue_procesado.byActividad[0].count / denue_procesado.total) * 100).toFixed(1)}%</strong> del total</div>
+  </div>
+</div>`
+```
 
 ---
 
@@ -81,20 +87,49 @@ display(InsightCard({
 ## 📊 Top 15 Actividades Económicas (DENUE)
 
 ```js
+// Función para simplificar nombres de actividades DENUE
+function simplificarActividad(nombre) {
+  // Remover prefijos comunes largos
+  let simple = nombre
+    .replace(/^Comercio al por menor de /i, "")
+    .replace(/^Comercio al por menor en /i, "")
+    .replace(/^Comercio al por mayor de /i, "Mayoreo: ")
+    .replace(/^Reparación y mantenimiento de /i, "Reparación: ")
+    .replace(/^Servicios de /i, "")
+    .replace(/^Elaboración de /i, "Elaboración: ")
+    .replace(/^Fabricación de /i, "Fabricación: ")
+    .replace(/tiendas de abarrotes, ultramarinos y misceláneas/i, "Abarrotes y Misceláneas")
+    .replace(/otros alimentos preparados para su consumo inmediato/i, "Alimentos preparados")
+    .replace(/productos de panadería y tortillería/i, "Panadería y Tortillería")
+    .replace(/frutas y verduras frescas/i, "Frutas y Verduras")
+    .replace(/carnes rojas/i, "Carnicería")
+    .replace(/artículos de papelería/i, "Papelería")
+    .replace(/ropa, excepto de bebé y lencería/i, "Ropa")
+    .replace(/refrescos, agua purificada y hielo/i, "Bebidas y Agua");
+  
+  // Capitalizar primera letra
+  return simple.charAt(0).toUpperCase() + simple.slice(1);
+}
+```
+
+```js
 {
-  const top15 = denue_procesado.byActividad.slice(0, 15);
+  const top15 = denue_procesado.byActividad.slice(0, 15).map(d => ({
+    ...d,
+    actividad_corta: simplificarActividad(d.actividad)
+  }));
   
   const chart = Plot.plot({
     width: Math.min(960, width),
-    height: 500,
-    marginLeft: 320,
-    marginRight: 60,
+    height: 550,
+    marginLeft: 220,
+    marginRight: 80,
     x: {label: "Número de Establecimientos →", grid: true},
     y: {label: null},
     marks: [
       Plot.ruleX([50, 100], {stroke: "#E5E7EB", strokeDasharray: "2,2"}),
       Plot.barX(top15, {
-        y: d => d.actividad.substring(0, 55),
+        y: "actividad_corta",
         x: "count",
         fill: d => {
           if (d.count > 100) return "#EF4444";
@@ -104,13 +139,13 @@ display(InsightCard({
         sort: {y: "-x"}
       }),
       Plot.text(top15, {
-        y: d => d.actividad.substring(0, 55),
+        y: "actividad_corta",
         x: "count",
         text: d => d.count,
-        dx: 15,
+        dx: 8,
         fill: "#1F2937",
-        fontWeight: "600",
-        fontSize: 11
+        fontWeight: "700",
+        fontSize: 12
       })
     ]
   });
@@ -120,12 +155,12 @@ display(InsightCard({
 ```
 
 <div class="note">
-**📈 Interpretación:** Las actividades más frecuentes indican el perfil económico del área. Alta concentración en ciertas categorías puede señalar saturación, mientras que baja presencia puede indicar oportunidades de white space.
-
-**Código de colores:**
-- 🟢 Verde: < 50 establecimientos (oportunidad)
-- 🟡 Amarillo: 50-100 establecimientos (mercado competido)
-- 🔴 Rojo: > 100 establecimientos (alta saturación)
+<strong>📈 Interpretación:</strong> Las actividades más frecuentes indican el perfil económico del área. Alta concentración en ciertas categorías puede señalar saturación, mientras que baja presencia puede indicar oportunidades de mercado.
+<br><br>
+<strong>Código de colores:</strong><br>
+• 🟢 <strong>Verde (&lt;50)</strong>: Mercado con oportunidad de entrada<br>
+• 🟡 <strong>Amarillo (50-100)</strong>: Mercado competido pero viable<br>
+• 🔴 <strong>Rojo (&gt;100)</strong>: Alta saturación, requiere diferenciación
 </div>
 
 ---
@@ -200,7 +235,7 @@ display(InsightCard({
 ```
 
 <div class="note">
-**🎯 Análisis de Densidad:** La densidad de establecimientos por km² nos indica qué tan competido está el espacio comercial en cada radio. Una densidad decreciente sugiere menor competencia conforme nos alejamos del sitio.
+<strong>🎯 Análisis de Densidad:</strong> La densidad de establecimientos por km² nos indica qué tan competido está el espacio comercial en cada radio. Una densidad decreciente sugiere menor competencia conforme nos alejamos del sitio.
 </div>
 
 ---
@@ -225,7 +260,7 @@ display(InsightCard({
 ```
 
 <div class="note">
-**💼 Establecimientos DENUE:** Cada punto morado representa un establecimiento económico registrado en el Directorio Estadístico Nacional de Unidades Económicas (DENUE) del INEGI. Haz clic en cualquier punto para ver detalles del establecimiento.
+<strong>💼 Establecimientos DENUE:</strong> Cada punto morado representa un establecimiento económico registrado en el Directorio Estadístico Nacional de Unidades Económicas (DENUE) del INEGI. Haz clic en cualquier punto para ver detalles del establecimiento.
 </div>
 
 ---
@@ -254,7 +289,7 @@ display(CompetitionDensityLegend());
 ```
 
 <div class="note">
-**💡 Interpretación:** Las áreas verdes (baja densidad) representan "white spaces" con menor competencia directa, mientras que las rojas indican saturación de mercado. Busca oportunidades en zonas amarillas o verdes cerca de vialidades principales.
+<strong>💡 Interpretación:</strong> Las áreas verdes (baja densidad) representan "white spaces" con menor competencia directa, mientras que las rojas indican saturación de mercado. Busca oportunidades en zonas amarillas o verdes cerca de vialidades principales.
 </div>
 
 ---

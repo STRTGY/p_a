@@ -124,7 +124,7 @@ display(InsightCard({
 ```
 
 <div class="note">
-**💡 Insight:** El gráfico muestra la distribución de AGEBs por distancia al sitio. El tamaño de cada punto representa la población. La línea punteada azul muestra la tendencia general del NSE a medida que nos alejamos del sitio.
+<strong>💡 Insight:</strong> El gráfico muestra la distribución de AGEBs por distancia al sitio. El tamaño de cada punto representa la población. La línea punteada azul muestra la tendencia general del NSE a medida que nos alejamos del sitio.
 </div>
 
 ---
@@ -287,7 +287,7 @@ display(InsightCard({
 ```
 
 <div class="note">
-**📍 Nota:** Los círculos punteados representan los radios de análisis (250m, 500m, 1km), y el punto rojo marca la ubicación exacta del sitio.
+<strong>📍 Nota:</strong> Los círculos punteados representan los radios de análisis (250m, 500m, 1km), y el punto rojo marca la ubicación exacta del sitio.
 </div>
 
 ---

@@ -114,10 +114,10 @@ display(MetricCard({
 </div>
 
 <div class="note">
-**💡 Interpretación de Oportunidad:**
-- 🟢 **Alta:** Baja densidad de servicios - Demanda desatendida, alta oportunidad
-- 🟡 **Media:** Densidad moderada - Mercado competido, requiere diferenciación
-- 🔴 **Baja:** Alta densidad - Saturación, enfocar en especialidades únicas
+<strong>💡 Interpretación de Oportunidad:</strong><br>
+• 🟢 <strong>Alta:</strong> Baja densidad de servicios - Demanda desatendida, alta oportunidad<br>
+• 🟡 <strong>Media:</strong> Densidad moderada - Mercado competido, requiere diferenciación<br>
+• 🔴 <strong>Baja:</strong> Alta densidad - Saturación, enfocar en especialidades únicas
 </div>
 
 ---
@@ -148,7 +148,7 @@ display(MetricCard({
 ```
 
 <div class="note">
-**🏥 Categorías visualizadas:** El mapa muestra únicamente establecimientos de servicios de salud (clínicas, laboratorios, farmacias). Haz clic en cualquier punto para ver detalles del establecimiento.
+<strong>🏥 Categorías visualizadas:</strong> El mapa muestra únicamente establecimientos de servicios de salud (clínicas, laboratorios, farmacias). Haz clic en cualquier punto para ver detalles del establecimiento.
 </div>
 
 ---

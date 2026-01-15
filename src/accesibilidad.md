@@ -91,7 +91,7 @@ display(IsochroneLegend());
 ```
 
 <div class="note">
-**🚗 Acerca de las Isócronas HERE:** Calculadas con la API HERE, estas áreas consideran la red vial real, límites de velocidad y patrones de flujo de tráfico. Representan las zonas alcanzables en automóvil desde el sitio en los tiempos indicados.
+<strong>🚗 Acerca de las Isócronas HERE:</strong> Calculadas con la API HERE, estas áreas consideran la red vial real, límites de velocidad y patrones de flujo de tráfico. Representan las zonas alcanzables en automóvil desde el sitio en los tiempos indicados.
 </div>
 
 ---
@@ -146,7 +146,7 @@ display(IsochroneLegend());
 ```
 
 <div class="note">
-**📐 Diferencias clave:** Las isócronas HERE consideran la red vial real, mientras que los buffers euclidianos asumen distancia en línea recta. En áreas urbanas con infraestructura vial compleja, las isócronas ofrecen una representación más precisa del alcance real.
+<strong>📐 Diferencias clave:</strong> Las isócronas HERE consideran la red vial real, mientras que los buffers euclidianos asumen distancia en línea recta. En áreas urbanas con infraestructura vial compleja, las isócronas ofrecen una representación más precisa del alcance real.
 </div>
 
 ---
@@ -193,12 +193,12 @@ display(IsochroneLegend());
 ```
 
 <div class="note">
-**🔢 Cálculo de Eficiencia:** La eficiencia se calcula como (Área Isócrona / Área Buffer Equivalente) × 100. Una eficiencia del 100% significaría que el área alcanzable en tiempo real es igual a un círculo perfecto. Valores menores indican restricciones viales.
-
-**⚠️ Interpretación:**
-- **< 50%**: Conectividad muy limitada (alta fricción vial)
-- **50-70%**: Conectividad aceptable con restricciones
-- **> 70%**: Buena conectividad vial
+<strong>🔢 Cálculo de Eficiencia:</strong> La eficiencia se calcula como (Área Isócrona / Área Buffer Equivalente) × 100. Una eficiencia del 100% significaría que el área alcanzable en tiempo real es igual a un círculo perfecto. Valores menores indican restricciones viales.
+<br><br>
+<strong>⚠️ Interpretación:</strong><br>
+• <strong>&lt; 50%</strong>: Conectividad muy limitada (alta fricción vial)<br>
+• <strong>50-70%</strong>: Conectividad aceptable con restricciones<br>
+• <strong>&gt; 70%</strong>: Buena conectividad vial
 </div>
 
 ---
